@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>InterComs BPO — Investor Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --navy: #080e1a;
+    --navy-mid: #0d1829;
+    --navy-light: #132038;
+    --slate: #1e2d45;
+    --text: #e8eaf0;
+    --text-dim: #7a8ba0;
+    --text-muted: #3d5068;
+    --green: #2dd4a0;
+    --red: #f46a6a;
+    --blue: #4a9eff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 100%, rgba(74,158,255,0.06) 0%, transparent 50%),
+      linear-gradient(180deg, #080e1a 0%, #0a1220 100%);
+  }
+
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 88px);
+    font-weight: 900;
+    line-height: 0.95;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: -2px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: clamp(13px, 2vw, 16px);
+    color: var(--text-dim);
+    margin-top: 20px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 52px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .hero-stat { text-align: center; }
+  .hero-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* NAV TABS */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,14,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 16px 20px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: var(--text-dim); }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    padding: 60px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .section-title span { color: var(--gold); }
+
+  .section-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--navy-mid);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.3); }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .card-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+  .tag-high { background: rgba(244,106,106,0.12); color: #f46a6a; border: 1px solid rgba(244,106,106,0.25); }
+  .tag-med { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+  .tag-low { background: rgba(45,212,160,0.12); color: var(--green); border: 1px solid rgba(45,212,160,0.25); }
+  .tag-free { background: rgba(45,212,160,0.12); color: var(--green); border: 1px solid rgba(45,212,160,0.25); }
+  .tag-buy { background: rgba(74,158,255,0.12); color: var(--blue); border: 1px solid rgba(74,158,255,0.25); }
+  .tag-build { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--slate);
+    font-size: 13px;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-label { color: var(--text-dim); }
+  .cost-val { font-family: 'DM Mono', monospace; color: #fff; font-weight: 500; }
+  .cost-val.green { color: var(--green); }
+  .cost-val.gold { color: var(--gold); }
+  .cost-val.red { color: var(--red); }
+
+  .total-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+
+  .total-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .total-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .total-sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  .stat-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--slate);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-card-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .stat-card-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--slate);
+    margin: 32px 0;
+  }
+
+  .phase-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .phase-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    min-width: 56px;
+  }
+  .phase-content { flex: 1; }
+  .phase-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .phase-desc { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* USD/PHP TOGGLE */
+  .currency-toggle {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--slate);
+    border-radius: 6px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 28px;
+  }
+  .curr-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 7px 18px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .curr-btn.active { background: var(--gold); color: var(--navy); font-weight: 600; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--slate);
+  }
+  td {
+    padding: 12px 12px;
+    border-bottom: 1px solid rgba(30,45,69,0.6);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+  td:first-child { color: var(--text); font-weight: 500; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(201,168,76,0.03); }
+
+  .note-box {
+    background: rgba(74,158,255,0.06);
+    border: 1px solid rgba(74,158,255,0.2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+  .note-box strong { color: var(--blue); }
+
+  .warn-box {
+    background: rgba(244,106,106,0.06);
+    border: 1px solid rgba(244,106,106,0.2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-top: 12px;
+  }
+  .warn-box strong { color: var(--red); }
+
+  @media (max-width: 600px) {
+    .hero-stats { gap: 24px; }
+    .section { padding: 40px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-content">
+    <div class="badge">Investor Briefing Document · April 2026</div>
+    <h1>Inter<span>Coms</span><br/>BPO</h1>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--text-muted);margin-top:10px;">DUMAGUETE CITY, PHILIPPINES</div>
+    <p class="hero-sub">A fully-equipped, 25-seat outbound and inbound BPO operation — built for scalable growth, serving US, UK, Canadian, and Australian markets.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">25</div>
+        <div class="hero-stat-label">Agent Seats</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">₱2M+</div>
+        <div class="hero-stat-label">Setup Budget</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">4</div>
+        <div class="hero-stat-label">Markets Served</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">$56K+</div>
+        <div class="hero-stat-label">Est. Monthly Revenue</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ SCROLL TO EXPLORE</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+  <button class="nav-tab" onclick="showSection('office')">Office Setup</button>
+  <button class="nav-tab" onclick="showSection('tech')">Tech Stack</button>
+  <button class="nav-tab" onclick="showSection('opex')">Monthly Opex</button>
+  <button class="nav-tab" onclick="showSection('budget')">Budget Summary</button>
+  <button class="nav-tab" onclick="showSection('roadmap')">Roadmap</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div class="section active" id="overview">
+  <div class="section-title">Business <span>Overview</span></div>
+  <p class="section-desc">InterComs BPO is a Philippines-based call center operation targeting outbound sales and inbound support for US, UK, Canadian, and Australian clients.</p>
+
+  <div class="grid3" style="margin-bottom:32px;">
+    <div class="stat-card">
+      <div class="stat-card-val">25</div>
+      <div class="stat-card-label">Agent Seats (Phase 1)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-val">4</div>
+      <div class="stat-card-label">Target Markets</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-val">2</div>
+      <div class="stat-card-label">Call Types (In + Out)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-cat">Target Markets</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+      <span class="pill tag-buy">🇺🇸 United States</span>
+      <span class="pill tag-buy">🇬🇧 United Kingdom</span>
+      <span class="pill tag-buy">🇨🇦 Canada</span>
+      <span class="pill tag-buy">🇦🇺 Australia</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="card-cat">Services Offered</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+      <span class="pill tag-high">Outbound Sales Calls</span>
+      <span class="pill tag-med">Inbound Customer Support</span>
+      <span class="pill tag-low">Lead Generation</span>
+      <span class="pill tag-buy">Appointment Setting</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="card-cat">Why Dumaguete City</div>
+    <div class="card-desc" style="margin-top:8px;">
+      Lower cost of operations vs Manila or Cebu · Strong English-speaking graduate talent pool from Silliman University and neighboring colleges · Growing BPO-friendly infrastructure · Competitive local wages for skilled agents
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top:20px;">
+    <strong>💡 Value Proposition:</strong> InterComs BPO delivers enterprise-grade outbound and inbound call center services at Philippine operational costs — giving clients a significant cost advantage over US or Australian-based operations while maintaining high English fluency and service quality.
+  </div>
+</div>
+
+<!-- OFFICE SETUP -->
+<div class="section" id="office">
+  <div class="section-title">Office <span>Setup</span></div>
+  <p class="section-desc">Physical infrastructure for a 25-seat BPO in Dumaguete City. Space is currently being renovated.</p>
+
+  <div id="curr-display-office">
+    <div class="currency-toggle">
+      <button class="curr-btn active" onclick="setCurr('office','php')">PHP ₱</button>
+      <button class="curr-btn" onclick="setCurr('office','usd')">USD $</button>
+    </div>
+
+    <!-- Workstations -->
+    <div class="card">
+      <div class="card-cat">Workstations · 25 Seats</div>
+      <table style="margin-top:12px;">
+        <thead><tr>
+          <th>Item</th><th>Specs</th><th>Per Unit</th><th>Total (25)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Desktop PC</td><td>Core i5, 8GB RAM, 256GB SSD</td><td class="cost-val" data-php="₱20,000" data-usd="$350">₱20,000</td><td class="cost-val" data-php="₱500,000" data-usd="$8,750">₱500,000</td></tr>
+          <tr><td>Monitor</td><td>22" LED</td><td class="cost-val" data-php="₱5,000" data-usd="$88">₱5,000</td><td class="cost-val" data-php="₱125,000" data-usd="$2,188">₱125,000</td></tr>
+          <tr><td>Headset</td><td>Jabra BIZ 1500 / Fantech</td><td class="cost-val" data-php="₱2,000" data-usd="$35">₱2,000</td><td class="cost-val" data-php="₱50,000" data-usd="$875">₱50,000</td></tr>
+          <tr><td>Keyboard + Mouse</td><td>Wired</td><td class="cost-val" data-php="₱650" data-usd="$11">₱650</td><td class="cost-val" data-php="₱16,250" data-usd="$285">₱16,250</td></tr>
+          <tr><td>Desk + Chair</td><td>Ergonomic BPO-grade</td><td class="cost-val" data-php="₱6,500" data-usd="$114">₱6,500</td><td class="cost-val" data-php="₱162,500" data-usd="$2,844">₱162,500</td></tr>
+        </tbody>
+      </table>
+      <div class="total-box" style="margin-top:16px;padding:16px;">
+        <div class="total-label">Workstation Subtotal</div>
+        <div class="total-val" style="font-size:28px;" data-php="₱853,750" data-usd="$14,941" id="ws-total">₱853,750</div>
+      </div>
+    </div>
+
+    <!-- Network -->
+    <div class="card" style="margin-top:12px;">
+      <div class="card-cat">Network & Infrastructure</div>
+      <table style="margin-top:12px;">
+        <thead><tr><th>Item</th><th>Specs</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Enterprise Router</td><td>Mikrotik RB750 or Ubiquiti</td><td class="cost-val" data-php="₱12,000" data-usd="$210">₱12,000</td></tr>
+          <tr><td>24-Port Managed Switch</td><td>TP-Link TL-SG1024</td><td class="cost-val" data-php="₱6,500" data-usd="$114">₱6,500</td></tr>
+          <tr><td>WAP / WiFi</td><td>Ubiquiti UniFi AP</td><td class="cost-val" data-php="₱8,000" data-usd="$140">₱8,000</td></tr>
+          <tr><td>UPS/AVR Units</td><td>Per workstation + server</td><td class="cost-val" data-php="₱75,000" data-usd="$1,313">₱75,000</td></tr>
+          <tr><td>Cabling & Patch Panels</td><td>Cat6 full run</td><td class="cost-val" data-php="₱25,000" data-usd="$438">₱25,000</td></tr>
+        </tbody>
+      </table>
+      <div class="total-box" style="margin-top:16px;padding:16px;">
+        <div class="total-label">Network Subtotal</div>
+        <div class="total-val" style="font-size:28px;" data-php="₱126,500" data-usd="$2,214" id="net-total">₱126,500</div>
+      </div>
+    </div>
+
+    <!-- Renovation -->
+    <div class="card" style="margin-top:12px;">
+      <div class="card-cat">Renovation (Existing Space)</div>
+      <table style="margin-top:12px;">
+        <thead><tr><th>Item</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Electrical rewiring (dedicated lines per seat)</td><td class="cost-val" data-php="₱100,000" data-usd="$1,750">₱100,000</td></tr>
+          <tr><td>Aircon — 3× split type units</td><td class="cost-val" data-php="₱90,000" data-usd="$1,575">₱90,000</td></tr>
+          <tr><td>Acoustic panels / soundproofing</td><td class="cost-val" data-php="₱45,000" data-usd="$788">₱45,000</td></tr>
+          <tr><td>Ceiling, lighting, painting</td><td class="cost-val" data-php="₱60,000" data-usd="$1,050">₱60,000</td></tr>
+          <tr><td>Comfort room upgrade</td><td class="cost-val" data-php="₱30,000" data-usd="$525">₱30,000</td></tr>
+          <tr><td>Reception + pantry area</td><td class="cost-val" data-php="₱40,000" data-usd="$700">₱40,000</td></tr>
+          <tr><td>CCTV (8-camera system)</td><td class="cost-val" data-php="₱20,000" data-usd="$350">₱20,000</td></tr>
+          <tr><td>Fire extinguishers + safety</td><td class="cost-val" data-php="₱8,000" data-usd="$140">₱8,000</td></tr>
+        </tbody>
+      </table>
+      <div class="total-box" style="margin-top:16px;padding:16px;">
+        <div class="total-label">Renovation Subtotal</div>
+        <div class="total-val" style="font-size:28px;" data-php="₱393,000" data-usd="$6,878" id="reno-total">₱393,000</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>⚠️ Critical:</strong> Dual ISP setup is non-negotiable for a BPO — if one connection drops, operations stop. Budget for both a primary (PLDT/Converge) and backup (Globe/Sky) fiber line.
+    </div>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<div class="section" id="tech">
+  <div class="section-title">Tech <span>Stack</span></div>
+  <p class="section-desc">Tools and software required to run operations. Split between purchased tools and custom-built apps.</p>
+
+  <div class="card">
+    <div class="card-cat">📞 Dialer & VoIP</div>
+    <div style="margin-top:12px;">
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">VICIdial (Open Source Predictive Dialer)</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Web-based · Supports US, UK, CA, AU · IP whitelisted for security</div>
+        </div>
+        <span class="tag tag-buy">BUY / HOST</span>
+      </div>
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">Telnyx (VoIP / SIP Trunk)</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">$0.008/min US & Canada · Most affordable per-minute VoIP</div>
+        </div>
+        <span class="tag tag-buy">BUY</span>
+      </div>
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">Cloud VPS (Vultr / DigitalOcean)</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Hosts VICIdial · ~$50-80/mo · No on-premise server hardware needed</div>
+        </div>
+        <span class="tag tag-buy">BUY</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="card-cat">📋 CRM & Sales</div>
+    <div style="margin-top:12px;">
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">HubSpot CRM (Free)</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Contacts, deals, call logs · Best free CRM for sales teams</div>
+        </div>
+        <span class="tag tag-free">FREE</span>
+      </div>
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">GoHighLevel (GHL) — Phase 2</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">$97-297/mo · Add when onboarding clients who need managed CRM pipelines</div>
+        </div>
+        <span class="tag tag-med">PHASE 2</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="card-cat">👥 HR, Payroll & Time</div>
+    <div style="margin-top:12px;">
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">Sprout HR</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Built for Philippines BPOs · Payroll, attendance, 201 files</div>
+        </div>
+        <span class="tag tag-buy">BUY ~₱200-300/head</span>
+      </div>
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">Clockify</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Agent time tracking · Shift logs · Free for unlimited users</div>
+        </div>
+        <span class="tag tag-free">FREE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="card-cat">💬 Communication</div>
+    <div style="margin-top:12px;">
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">Slack</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Team communication · Free tier sufficient for Phase 1</div>
+        </div>
+        <span class="tag tag-free">FREE</span>
+      </div>
+      <div class="cost-row">
+        <div>
+          <div style="font-weight:600;color:#fff;font-size:13px;">TextMeNow / SMS Tool</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">For SMS to US numbers (VoIP providers don't support SMS — SPAM risk)</div>
+        </div>
+        <span class="tag tag-buy">LOW COST</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="card-cat">🛠️ Custom Apps (Built In-House)</div>
+    <div style="margin-top:12px;">
+      <div class="cost-row">
+        <div><div style="font-weight:600;color:#fff;font-size:13px;">Payroll & Commission Calculator</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Agent base pay + commission + PHP/USD conversion</div></div>
+        <span class="tag tag-build">BUILD · ₱0</span>
+      </div>
+      <div class="cost-row">
+        <div><div style="font-weight:600;color:#fff;font-size:13px;">Agent Performance Dashboard</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">KPIs, call stats, leaderboard, attendance</div></div>
+        <span class="tag tag-build">BUILD · ₱0</span>
+      </div>
+      <div class="cost-row">
+        <div><div style="font-weight:600;color:#fff;font-size:13px;">Script & Knowledge Base Manager</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Sales scripts, FAQs, SOPs searchable by agents</div></div>
+        <span class="tag tag-build">BUILD · ₱0</span>
+      </div>
+      <div class="cost-row" style="border-bottom:none;">
+        <div><div style="font-weight:600;color:#fff;font-size:13px;">Client Portal</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Onboarding, reports, contract status</div></div>
+        <span class="tag tag-build">BUILD · ₱0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MONTHLY OPEX -->
+<div class="section" id="opex">
+  <div class="section-title">Monthly <span>Operations</span></div>
+  <p class="section-desc">Estimated monthly operating costs once the office is live and running at 25 seats.</p>
+
+  <div class="currency-toggle">
+    <button class="curr-btn active" onclick="setCurrOpex('php')">PHP ₱</button>
+    <button class="curr-btn" onclick="setCurrOpex('usd')">USD $</button>
+  </div>
+
+  <div class="card">
+    <div class="card-cat">Fixed Monthly Costs</div>
+    <div class="cost-row"><span class="cost-label">Primary ISP (PLDT/Converge 500mbps dedicated)</span><span class="cost-val opex-val" data-php="₱20,000" data-usd="$350">₱20,000</span></div>
+    <div class="cost-row"><span class="cost-label">Backup ISP (Globe/Sky)</span><span class="cost-val opex-val" data-php="₱7,000" data-usd="$122">₱7,000</span></div>
+    <div class="cost-row"><span class="cost-label">VPS Hosting (VICIdial cloud)</span><span class="cost-val opex-val" data-php="₱4,000" data-usd="$70">₱4,000</span></div>
+    <div class="cost-row"><span class="cost-label">Electricity (25 PCs + aircon)</span><span class="cost-val opex-val" data-php="₱45,000" data-usd="$788">₱45,000</span></div>
+    <div class="cost-row"><span class="cost-label">Office supplies & consumables</span><span class="cost-val opex-val" data-php="₱6,000" data-usd="$105">₱6,000</span></div>
+    <div class="cost-row"><span class="cost-label">Sprout HR (25 agents)</span><span class="cost-val opex-val" data-php="₱6,250" data-usd="$109">₱6,250</span></div>
+    <div class="cost-row" style="border:none;"><span class="cost-label">HubSpot + Clockify + Slack</span><span class="cost-val green">FREE</span></div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="card-cat">Variable Monthly Costs</div>
+    <div class="cost-row"><span class="cost-label">VoIP/Telnyx per-minute charges (est. 25 agents)</span><span class="cost-val opex-val" data-php="₱25,000–57,000" data-usd="$438–$1,000">₱25,000–57,000</span></div>
+    <div class="cost-row" style="border:none;"><span class="cost-label">Agent salaries (25 agents · ₱18,000–25,000/mo)</span><span class="cost-val opex-val" data-php="₱450,000–625,000" data-usd="$7,875–$10,938">₱450,000–625,000</span></div>
+  </div>
+
+  <div class="total-box">
+    <div class="total-label">Total Monthly Opex (excl. salaries)</div>
+    <div style="display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap;">
+      <div>
+        <div class="total-val" id="opex-total-php">₱113,250</div>
+        <div class="total-sub">PHP — fixed costs only</div>
+      </div>
+      <div>
+        <div class="total-val" style="font-size:28px;color:var(--blue)" id="opex-total-usd">~$1,983/mo</div>
+        <div class="total-sub">USD equivalent</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>💡 Revenue Potential:</strong> At 25 agents billing clients $25-35/hour (standard PH BPO rate), monthly gross revenue potential is <strong>$45,000–$63,000/mo USD</strong> — far exceeding monthly opex.
+  </div>
+</div>
+
+<!-- BUDGET SUMMARY -->
+<div class="section" id="budget">
+  <div class="section-title">Budget <span>Summary</span></div>
+  <p class="section-desc">Complete investment breakdown for funder review — one-time setup plus first 3 months runway.</p>
+
+  <div class="grid2" style="margin-bottom:24px;">
+    <div class="total-box">
+      <div class="total-label">One-Time Setup Cost</div>
+      <div class="total-val">₱1,373,250</div>
+      <div class="total-sub">~$24,033 USD · Hardware, renovation, network</div>
+    </div>
+    <div class="total-box" style="border-color:rgba(74,158,255,0.3);background:rgba(74,158,255,0.05);">
+      <div class="total-label" style="color:var(--blue);">3-Month Runway (opex only)</div>
+      <div class="total-val" style="color:var(--blue);">₱339,750</div>
+      <div class="total-sub">~$5,950 USD · Excludes agent salaries</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-cat">Full Budget Breakdown</div>
+    <div class="cost-row"><span class="cost-label">Workstations (25 seats)</span><span class="cost-val gold">₱853,750</span></div>
+    <div class="cost-row"><span class="cost-label">Network & Infrastructure</span><span class="cost-val gold">₱126,500</span></div>
+    <div class="cost-row"><span class="cost-label">Renovation (existing space)</span><span class="cost-val gold">₱393,000</span></div>
+    <div class="cost-row"><span class="cost-label">3-Month Opex Buffer</span><span class="cost-val gold">₱339,750</span></div>
+    <div class="cost-row" style="border-top:1px solid var(--gold-dim);margin-top:8px;padding-top:16px;">
+      <span style="font-weight:700;color:#fff;font-size:14px;">TOTAL INVESTMENT REQUIRED</span>
+      <span class="cost-val" style="font-size:18px;color:var(--gold);font-family:'Playfair Display',serif;">₱1,713,000</span>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top:20px;">
+    <strong>✅ Budget fit:</strong> The ₱2M+ funding covers the full setup (₱1.71M) with approximately <strong>₱290,000 remaining</strong> as additional contingency buffer — approximately 17% headroom above the base estimate.
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <div class="card-cat">Return on Investment Snapshot</div>
+    <div class="cost-row"><span class="cost-label">Monthly revenue potential (25 agents @ $25/hr, 8hrs/day, 20 days)</span><span class="cost-val green">~$100,000/mo</span></div>
+    <div class="cost-row"><span class="cost-label">Monthly opex (tools + utilities, excl. salaries)</span><span class="cost-val red">~$1,983/mo</span></div>
+    <div class="cost-row"><span class="cost-label">Agent salaries (25 agents)</span><span class="cost-val red">~$9,400/mo</span></div>
+    <div class="cost-row" style="border:none;"><span class="cost-label">Estimated breakeven timeline</span><span class="cost-val gold">Month 2–3</span></div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="section" id="roadmap">
+  <div class="section-title">Execution <span>Roadmap</span></div>
+  <p class="section-desc">Phase-by-phase plan from renovation to full operations.</p>
+
+  <div class="card">
+    <div class="phase-row">
+      <div class="phase-num">01</div>
+      <div class="phase-content">
+        <div class="phase-title">Renovation & Infrastructure · Month 1</div>
+        <div class="phase-desc">Complete office renovation · Electrical dedicated lines per seat · Aircon installation · Acoustic panels · CCTV · Network cabling (Cat6) · Router, switch, UPS setup</div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="pill tag-high">Renovation</span>
+          <span class="pill tag-buy">Network</span>
+          <span class="pill tag-buy">CCTV</span>
+        </div>
+      </div>
+    </div>
+    <hr class="divider"/>
+    <div class="phase-row">
+      <div class="phase-num">02</div>
+      <div class="phase-content">
+        <div class="phase-title">Equipment & Software Setup · Month 1–2</div>
+        <div class="phase-desc">25 workstations delivered and configured · VICIdial deployed on cloud VPS · Telnyx SIP trunk connected · HubSpot CRM configured · Clockify + Slack activated · IP whitelisting done</div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="pill tag-buy">VICIdial</span>
+          <span class="pill tag-buy">Telnyx</span>
+          <span class="pill tag-free">HubSpot</span>
+          <span class="pill tag-free">Clockify</span>
+        </div>
+      </div>
+    </div>
+    <hr class="divider"/>
+    <div class="phase-row">
+      <div class="phase-num">03</div>
+      <div class="phase-content">
+        <div class="phase-title">Hiring & Training · Month 2</div>
+        <div class="phase-desc">Recruit 25 agents from Dumaguete talent pool · Product and script training · Dialer training · Compliance briefing (TCPA, GDPR) · Soft launch with first client</div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="pill tag-high">Hiring</span>
+          <span class="pill tag-med">Training</span>
+          <span class="pill tag-low">Compliance</span>
+        </div>
+      </div>
+    </div>
+    <hr class="divider"/>
+    <div class="phase-row">
+      <div class="phase-num">04</div>
+      <div class="phase-content">
+        <div class="phase-title">Full Operations Launch · Month 3</div>
+        <div class="phase-desc">All 25 seats live · Outbound + inbound campaigns running · KPI dashboards active · Weekly client reporting · Scale to GHL and additional clients in Phase 2</div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="pill tag-low">Go Live</span>
+          <span class="pill tag-build">Dashboards</span>
+          <span class="pill tag-med">Client Reports</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top:24px;">
+    <strong>📌 Note for Funders:</strong> InterComs BPO is led by a founding operations team with 14+ years of remote and BPO experience, including CRM systems, outreach coordination, and VA team management. The team has existing client relationships and a proven operational framework ready to deploy from Day 1.
+  </div>
+</div>
+
+<div style="height:60px;"></div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top: document.querySelector('.nav').offsetTop - 10, behavior: 'smooth'});
+  }
+
+  let officeCurr = 'php';
+  let opexCurr = 'php';
+
+  function setCurr(section, curr) {
+    officeCurr = curr;
+    document.querySelectorAll('.curr-btn').forEach((b,i) => {
+      if(i < 2) b.classList.toggle('active', (curr==='php' && i===0)||(curr==='usd' && i===1));
+    });
+    document.querySelectorAll('.cost-val[data-php]').forEach(el => {
+      el.textContent = el.dataset[curr] || el.dataset.php;
+    });
+    ['ws-total','net-total','reno-total'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.textContent = el.dataset[curr] || el.dataset.php;
+    });
+  }
+
+  function setCurrOpex(curr) {
+    opexCurr = curr;
+    document.querySelectorAll('.curr-btn').forEach((b,i) => {
+      if(i >= 2) b.classList.toggle('active', (curr==='php' && i===2)||(curr==='usd' && i===3));
+    });
+    document.querySelectorAll('.opex-val').forEach(el => {
+      el.textContent = el.dataset[curr] || el.dataset.php;
+    });
+  }
+</script>
+</body>
+</html>
